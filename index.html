@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GreenCycle — Ескі жиһазға жаңа өмір</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b2a17;
+      --panel: rgba(255,255,255,0.04);
+      --panel-2: rgba(255,255,255,0.06);
+      --accent:#6ad03a;
+      --accent-dark:#4fa92b;
+      --muted: rgba(255,255,255,0.75);
+      --glass-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      --radius:14px;
+      --max-width:1200px;
+
+      /* light theme variables */
+      --light-bg: #f6faf4;
+      --light-text: #0b2a17;
+      --light-panel: rgba(11,42,23,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg, rgba(6,27,12,0.9), rgba(3,18,9,0.95)), url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=60') center/cover fixed no-repeat;
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:40px;
+      transition: background 400ms, color 400ms;
+    }
+    /* Light theme */
+    body.light{
+      background: linear-gradient(180deg, #f9fff8 0%, #ecf8ee 60%);
+      color: var(--light-text);
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;box-shadow:var(--glass-shadow)}
+    .logo svg{width:30px;height:30px;fill:#052a0f}
+    .brand h1{margin:0;font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    nav a:hover{background:var(--panel);color:#fff}
+    .theme-toggle{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:22px;align-items:start}
+    .card{background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:28px;border-radius:18px;box-shadow:var(--glass-shadow);transition:transform 300ms}
+    .eyebrow{display:inline-block;background:rgba(0,0,0,0.2);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:700;font-size:12px}
+    .hero h2{margin:14px 0 8px;font-size:34px;color:inherit;line-height:1.05}
+    .hero p{margin:0 0 18px;color:rgba(255,255,255,0.9)}
+    .actions{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#052a0f}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted)}
+
+    .stat-row{display:flex;gap:12px;margin-top:16px}
+    .stat{flex:1;background:rgba(255,255,255,0.03);padding:14px;border-radius:12px;text-align:center}
+    .stat .num{font-size:22px;font-weight:800;color:var(--accent)}
+    .stat .label{font-size:13px;color:var(--muted);margin-top:6px}
+
+    /* Preview aside */
+    .preview{border-radius:14px;overflow:hidden;background:linear-gradient(0deg, rgba(0,0,0,0.2), rgba(0,0,0,0.12));display:flex;flex-direction:column}
+    .preview img{width:100%;height:260px;object-fit:cover}
+    .preview .meta{padding:14px}
+    .tag{display:inline-block;background:rgba(0,0,0,0.25);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--accent)}
+
+    /* Sections */
+    section{margin-top:20px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+    /* Products gallery with before-after slider */
+    .product-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:12px;border-radius:12px}
+    .ba-wrap{position:relative;border-radius:10px;overflow:hidden;height:260px;background:#000}
+    .ba-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+    .ba-overlay{position:absolute;top:0;left:0;height:100%;width:50%;overflow:hidden}
+    .ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4px;height:100%;background:rgba(255,255,255,0.6);cursor:ew-resize}
+    .ba-chip{position:absolute;bottom:10px;left:12px;background:rgba(0,0,0,0.45);padding:6px 10px;border-radius:999px;font-weight:700;color:var(--accent)}
+
+    /* FAQ */
+    .faq-item{background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;margin-bottom:8px;cursor:pointer}
+    .faq-question{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+    .faq-answer{margin-top:8px;color:var(--muted);display:none}
+
+    /* Sponsors */
+    .sponsors{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    .sponsor{background:rgba(255,255,255,0.03);padding:10px;border-radius:10px;min-width:120px;text-align:center}
+
+    /* Testimonials */
+    .testimonials{display:flex;gap:12px;overflow:hidden}
+    .testimonial{min-width:280px;background:rgba(255,255,255,0.03);padding:14px;border-radius:10px}
+
+    /* Contact form */
+    form input, form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;margin-bottom:8px}
+    form button{background:var(--accent);color:#052a0f;border:none;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* 3D Viewer box */
+    #viewer3d{width:100%;height:360px;border-radius:12px;overflow:hidden;background:#111}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .preview img{height:200px}
+      .ba-wrap{height:220px}
+    }
+
+    /* Scroll reveal */
+    .fade{opacity:0;transform:translateY(12px);transition:all 620ms cubic-bezier(.2,.9,.3,1)}
+    .fade.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M12 2C7 2 2 7 2 12s5 10 10 10 10-5 10-10S17 2 12 2zm1 14.5V15h2.5c.3 0 .5-.2.5-.5s-.2-.5-.5-.5H13v-2.5c0-.3-.2-.5-.5-.5s-.5.2-.5.5V14H9.5c-.3 0-.5.2-.5.5s.2.5.5.5H12v1.5c0 .3.2.5.5.5s.5-.2.5-.5z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>GreenCycle</h1>
+          <div style="font-size:12px;color:var(--muted)">Ескі жиһазға жаңа өмір</div>
+        </div>
+      </div>
+
+      <nav aria-label="Навигация">
+        <a href="#about">Жоба</a>
+        <a href="#products">Өнімдер</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn-primary">Қосылу</a>
+        <button id="themeToggle" class="theme-toggle" title="Dark / Light режимін ауыстыру">🌙</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card fade" id="about">
+        <span class="eyebrow">Экология • Қайта өңдеу • Дизайн</span>
+        <h2>Ескі жиһазды қайта өңдеп — халыққа жаңа, сапалы және стильді өнімдер ұсынамыз</h2>
+        <p>GreenCycle тұрғындардан ескі жиһаздар жинап, оларды тазалап, қалпына келтіріп, заманауи дизайнмен қайта ұсынып, ресурстарды үнемдейді және ормандарды қорғайды.</p>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Қосылу</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Галерея</button>
+        </div>
+
+        <div class="stat-row" style="margin-top:18px">
+          <div class="stat">
+            <div class="num" id="s-furn">0</div>
+            <div class="label">Өңделген жиһаз</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="s-trees">0</div>
+            <div class="label">Құтқарылған ағаш (дана)</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="s-people">0</div>
+            <div class="label">Қатысушылар</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="preview card fade">
+        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1400&q=60" alt="Жаңартылған жиһаз">
+        <div class="meta">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="tag">Үй жиһазы</div>
+            <div style="font-size:13px;color:var(--muted)">Қолдан жасалған</div>
+          </div>
+          <h3 style="margin:10px 0 6px">ReWood — реставрацияланған үстелдер</h3>
+          <p style="margin:0;color:var(--muted)">Орнатылған сапа, экологиялық лак және қолөнер.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROCESS / HIGHLIGHTS -->
+    <section>
+      <div class="grid-3 fade">
+        <div class="card">
+          <h3>Қабылдау & Сұрыптау</h3>
+          <p class="muted">Тұрғындардан жиһаздар қабылданады, жарамсыз бөліктер бөлініп, қайта қолдануға дайындалады.</p>
+        </div>
+        <div class="card">
+          <h3>Реставрация</h3>
+          <p class="muted">Тазалау, жөндеу, ағаш өңдеу және жаңа дизайн элементтерін енгізу.</p>
+        </div>
+        <div class="card">
+          <h3>Сатылым & Қоғам</h3>
+          <p class="muted">Өнімдер нарыққа шығарылады; шеберлік сабақтары мен қоғамдық акциялар өткізіледі.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Viewer (Three.js simple demo) -->
+    <section>
+      <h3>3D көрініс (Preview)</h3>
+      <p class="muted">Бұл блокта сіздің жиһаздың 3D моделін айналдырып қарай аласыз. Қазіргі уақытта демонстрациялық үшөлшемді объект көрсетілген; нақты модельді жүктеу үшін Three.js немесе Sketchfab интеграциясын қолдануға болады.</p>
+      <div id="viewer3d" class="fade"></div>
+    </section>
+
+    <!-- PRODUCTS WITH BEFORE/AFTER -->
+    <section id="products">
+      <h3 style="margin:6px 0">Өнімдер — Бұрын және Кейін</h3>
+      <p class="muted">Өнімдеріміздің кейбір мысалдары: бұрқыдан қалған жиһаздан жаңа стильді және пайдалы заттар шығарамыз.</p>
+
+      <div class="grid-3" style="margin-top:12px">
+        <!-- Product 1: Before/After -->
+        <div class="product-card fade">
+          <h4>1. Реставрацияланған үстел</h4>
+          <div class="ba-wrap" data-handle>
+            <img class="ba-after" src="https://images.unsplash.com/photo-1600585154356-596af9009a94?auto=format&fit=crop&w=1200&q=60" alt="Кейін">
+            <div class="ba-overlay" style="width:52%">
+              <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=60" alt="Бұрын">
+            </div>
+            <div class="ba-handle" aria-hidden></div>
+            <div class="ba-chip">Сіз жылжытыңыз</div>
+          </div>
+          <p class="muted" style="margin-top:8px">Материал: қалпына келтірілген ағаш + органикалық лак</p>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card fade">
+          <h4>2. Эко орындық</h4>
+          <div class="ba-wrap" data-handle>
+            <img class="ba-after" src="https://images.unsplash.com/photo-1505691723518-36a1b36f9d77?auto=format&fit=crop&w=1200&q=60" alt="Кейін">
+            <div class="ba-overlay" style="width:50%">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=60" alt="Бұрын">
+            </div>
+            <div class="ba-handle" aria-hidden></div>
+            <div class="ba-chip">Swipe</div>
+          </div>
+          <p class="muted" style="margin-top:8px">Ыңғайлы және тұрақты — қалған материалдардан жасалған</p>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card fade">
+          <h4>3. Декор және шамдар</h4>
+          <div class="ba-wrap" data-handle>
+            <img class="ba-after" src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=1200&q=60" alt="Кейін">
+            <div class="ba-overlay" style="width:48%">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=60" alt="Бұрын">
+            </div>
+            <div class="ba-handle" aria-hidden></div>
+            <div class="ba-chip">Before / After</div>
+          </div>
+          <p class="muted" style="margin-top:8px">Қалған ағаштан жасалған стильді аксессуарлар</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h3 style="margin-top:16px">Жиі қойылатын сұрақтар</h3>
+
+      <div style="margin-top:10px">
+        <div class="faq-item fade">
+          <div class="faq-question">Жиһазды қалай өткіземін? <span>+</span></div>
+          <div class="faq-answer">Сіз бізге алдын ала хабарласып, қабылдау пунктіне әкелесіз немесе біз үйден алуға барамыз (қолайлы жағдайда).</div>
+        </div>
+
+        <div class="faq-item fade">
+          <div class="faq-question">Бағалар қалай анықталады? <span>+</span></div>
+          <div class="faq-answer">Баға жұмыс көлеміне, материалға және реставрация деңгейіне байланысты есептеледі. Бастапқы баға ұсынысы алдын ала бағалаудан кейін беріледі.</div>
+        </div>
+
+        <div class="faq-item fade">
+          <div class="faq-question">Өнімдердің кепілдігі бар ма? <span>+</span></div>
+          <div class="faq-answer">Иә, біз өндірістік ақауларға 3 ай кепілдік береміз және жөндеу қызметін ұсынамыз.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsors -->
+    <section>
+      <h3 style="margin-top:16px">Серіктестер</h3>
+      <div class="sponsors fade" style="margin-top:10px">
+        <div class="sponsor"><strong>Колледж</strong><div class="muted">Партнер</div></div>
+        <div class="sponsor"><strong>Эко NGO</strong><div class="muted">Құптау</div></div>
+        <div class="sponsor"><strong>Жергілікті шеберлер</strong><div class="muted">Серіктес</div></div>
+        <div class="sponsor"><strong>Маркетплейс</strong><div class="muted">Сатылым</div></div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Video -->
+    <section>
+      <div class="grid-2">
+        <div>
+          <h3>Клиент пікірлері</h3>
+          <div class="testimonials fade" id="testi">
+            <div class="testimonial">
+              <strong>Жанна</strong>
+              <p class="muted">"GreenCycle-дан алған үстелім — үйімнің сәніне айналды. Қызмет сапасы тамаша!"</p>
+            </div>
+            <div class="testimonial">
+              <strong>Ерлан</strong>
+              <p class="muted">"Өнімдер экологиялық әрі берік. Қызметкерлер қонақжай." </p>
+            </div>
+            <div class="testimonial">
+              <strong>Айнұр</strong>
+              <p class="muted">"Жобаның идеясы ұнайды — қалдықтарды азайтады әрі талантты шеберлерді қолдайды."</p>
+            </div>
+          </div>
+        </div>
+
+    <!-- Calculators: Trees & CO2 -->
+    <section>
+      <h3>Калькуляторлар</h3>
+      <div class="grid-2">
+        <div class="card fade">
+          <h4>Ағаш құтқару калькуляторы</h4>
+          <p class="muted">Ескі жиһаз саныңызды енгізіңіз — қанша ағаш құтқаратындығын есептейміз.</p>
+          <input id="furnitureCount" type="number" placeholder="Мысалы: 10" style="padding:10px;border-radius:8px;border:none;margin-top:10px;">
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="calculateTrees()">Есептеу</button>
+          <p id="resultTrees" class="muted" style="margin-top:8px"></p>
+        </div>
+
+        <div class="card fade">
+          <h4>CO₂ үнемдеу калькуляторы</h4>
+          <p class="muted">Әр қайта өңделген жиһаз орташа 30 кг CO₂ үнемдейді (шамамен).</p>
+          <input id="coCount" type="number" placeholder="Жиһаз саны" style="padding:10px;border-radius:8px;border:none;margin-top:10px;">
+          <button class="btn btn-primary" style="margin-top:8px;" onclick="calculateCO2()">Есептеу</button>
+          <p id="resultCO2" class="muted" style="margin-top:8px"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h3 style="margin-top:16px">Байланыс & Қосылу</h3>
+      <div class="grid-2">
+        <div class="card fade">
+          <form id="contactForm" onsubmit="handleContact(event)">
+            <input id="cname" type="text" placeholder="Аты-жөніңіз" required>
+            <input id="cemail" type="email" placeholder="Email" required>
+            <textarea id="cmsg" rows="4" placeholder="Хабарлама (қалауыңызша)"></textarea>
+            <button type="submit">Жіберу</button>
+            <div id="formStatus" style="margin-top:8px;color:var(--muted)"></div>
+          </form>
+        </div>
+        <div class="card fade">
+          <strong>Орналасқан жер</strong>
+          <div class="muted" style="margin:8px 0">Талдықорған, Қазақстан</div>
+          <strong>Э-пошта</strong>
+          <div class="muted" style="margin:8px 0">greencycle@gmail.com</div>
+          <strong>Телефон</strong>
+          <div class="muted" style="margin:8px 0">+7 777 123 45 67</div>
+
+          <div style="margin-top:12px;border-radius:10px;overflow:hidden;box-shadow:var(--glass-shadow)">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.152093059457!2d76.89524361547486!3d43.238949179137875!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38836ef9e8fdf0b1%3A0xc8df915c3f0c4f41!2sAlmaty!5e0!3m2!1sen!2skz!4v1631012345678" style="width:100%;height:200px;border:0" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 GreenCycle — Қайта өңдеу арқылы табиғатқа көмектесейік • Барлығы табиғат үшін
+    </footer>
+  </div>
+
+  <!-- Three.js CDN for simple 3D demo -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Theme toggle (Dark / Light) with localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(theme){
+      if(theme === 'light'){
+        document.body.classList.add('light');
+        themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('light');
+        themeToggle.textContent = '🌙';
+      }
+      localStorage.setItem('gc_theme', theme);
+    }
+    themeToggle.addEventListener('click', ()=>{
+      const current = localStorage.getItem('gc_theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    // initialize theme
+    applyTheme(localStorage.getItem('gc_theme') || 'dark');
+
+    // Scroll reveal using IntersectionObserver
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+    // Before-After sliders
+    document.querySelectorAll('.ba-wrap').forEach(initBeforeAfter);
+    function initBeforeAfter(wrapper){
+      const handle = wrapper.querySelector('.ba-handle');
+      const overlay = wrapper.querySelector('.ba-overlay');
+      let dragging = false;
+      let rect = null;
+      function update(x){
+        if(!rect) rect = wrapper.getBoundingClientRect();
+        let pct = (x - rect.left)/rect.width;
+        pct = Math.max(0, Math.min(1, pct));
+        overlay.style.width = (pct*100)+'%';
+        handle.style.left = (pct*100)+'%';
+      }
+      overlay.style.width = '50%';
+      handle.style.left = '50%';
+      handle.addEventListener('mousedown', (e)=>{ dragging=true; rect = wrapper.getBoundingClientRect(); });
+      window.addEventListener('mouseup', ()=> dragging=false);
+      window.addEventListener('mousemove', (e)=>{ if(dragging) update(e.clientX); });
+      wrapper.addEventListener('click', (e)=> update(e.clientX));
+      // touch
+      handle.addEventListener('touchstart', ()=>{ dragging=true; rect = wrapper.getBoundingClientRect(); });
+      window.addEventListener('touchend', ()=> dragging=false);
+      window.addEventListener('touchmove', (e)=>{ if(dragging) update(e.touches[0].clientX); }, {passive:false});
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      item.querySelector('.faq-question').addEventListener('click', ()=>{
+        const ans = item.querySelector('.faq-answer');
+        const open = ans.style.display === 'block';
+        document.querySelectorAll('.faq-answer').forEach(a=>a.style.display='none');
+        ans.style.display = open ? 'none' : 'block';
+      });
+    });
+
+    // Simple testimonials auto-scroll
+    const testi = document.getElementById('testi');
+    if(testi){
+      let pos = 0;
+      setInterval(()=>{
+        pos = (pos+1) % testi.children.length;
+        testi.style.transform = 'translateX(' + (-pos*292) + 'px)';
+        testi.style.transition = 'transform 600ms';
+      }, 3500);
+    }
+
+    // Calculators
+    function calculateTrees(){
+      const cnt = parseInt(document.getElementById('furnitureCount').value) || 0;
+      // assume each furniture saves 0.4 trees on average
+      const trees = (cnt * 0.4).toFixed(1);
+      document.getElementById('resultTrees').textContent = `${cnt} жиһаз ≈ ${trees} ағаш құтқарылды 🌳`;
+    }
+    function calculateCO2(){
+      const cnt = parseInt(document.getElementById('coCount').value) || 0;
+      const per = 30; // kg CO2 per furniture
+      const total = (cnt * per).toFixed(0);
+      document.getElementById('resultCO2').textContent = `${cnt} жиһаз ≈ ${total} кг CO₂ үнемделді`;
+    }
+
+    // Contact form demo
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      if(!name || !email){ document.getElementById('formStatus').textContent = 'Атыңыз бен email енгізіңіз'; return; }
+      document.getElementById('formStatus').textContent = 'Рахмет! Хабарлама қабылданды — жақын арада жауап береміз.';
+      e.target.reset();
+    }
+
+    // Simple Three.js demo (rotating chair-like shape placeholder)
+    (function(){
+      const container = document.getElementById('viewer3d');
+      if(!container) return;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth/container.clientHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+
+      // lighting
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 1.0);
+      scene.add(hemi);
+      const dir = new THREE.DirectionalLight(0xffffff, 0.6);
+      dir.position.set(5,10,7);
+      scene.add(dir);
+
+      // simple chair-like model: box seat + back + legs
+      const material = new THREE.MeshStandardMaterial({color:0x8fbf67, metalness:0.2, roughness:0.6});
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(2.2,0.2,1.2), material);
+      seat.position.y = 0.5;
+      const back = new THREE.Mesh(new THREE.BoxGeometry(2.2,1.2,0.2), material);
+      back.position.set(0,1.1,-0.5);
+      const legGeo = new THREE.BoxGeometry(0.15,0.9,0.15);
+      const legs = new THREE.Group();
+      const legPositions = [[-1,0.0,-0.5],[1,0.0,-0.5],[-1,0.0,0.5],[1,0.0,0.5]];
+      legPositions.forEach(p=>{const l=new THREE.Mesh(legGeo, material); l.position.set(p[0],0,p[2]); legs.add(l);});
+      scene.add(seat, back, legs);
+
+      camera.position.set(3,2.5,4);
+      camera.lookAt(0,0.7,0);
+
+      // responsive
+      window.addEventListener('resize', ()=>{
+        camera.aspect = container.clientWidth/container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      function animate(){
+        requestAnimationFrame(animate);
+        seat.rotation.y += 0.005;
+        back.rotation.y += 0.005;
+        legs.rotation.y += 0.005;
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+  </script>
+</body>
+</html>
